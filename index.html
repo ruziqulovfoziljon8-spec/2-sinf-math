@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bosh sahifa — Matematika: bilim kaliti</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔑</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./style.css">
+<style>
+  .mt-img {
+    border-radius: 26px;
+    object-fit: contain;
+    background: #fff;
+    padding: 6px;
+  }
+
+  /* Zamonaviy Footer stillari */
+  .modern-foot {
+    background: linear-gradient(135deg, #16182c 0%, #232746 100%);
+    color: #e2e8f0;
+    border-radius: 36px 36px 0 0;
+    padding: 56px 0 28px;
+    margin-top: 72px;
+    font-family: 'Lexend', sans-serif;
+    position: relative;
+    overflow: hidden;
+  }
+  .modern-foot::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #ff4fa3, #7c4dff, #4fc3f7, #66e0a0);
+  }
+  .mf-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1.2fr;
+    gap: 40px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .mf-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: #fff;
+    text-decoration: none;
+    margin-bottom: 14px;
+  }
+  .mf-desc {
+    color: #94a3b8;
+    font-size: 0.95rem;
+    line-height: 1.65;
+    max-width: 340px;
+    margin: 0 0 18px;
+  }
+  .mf-badge {
+    display: inline-block;
+    background: rgba(124, 77, 255, 0.2);
+    border: 1px solid rgba(124, 77, 255, 0.45);
+    color: #c4b5fd;
+    padding: 6px 14px;
+    border-radius: 99px;
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+  .mf-title {
+    color: #fff;
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin: 0 0 16px;
+  }
+  .mf-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+  .mf-links a {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: all 0.25s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .mf-links a:hover {
+    color: #4fc3f7;
+    transform: translateX(5px);
+  }
+  .mf-contact-card {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .mf-phone {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #fff;
+    font-weight: 600;
+    font-size: 1rem;
+    text-decoration: none;
+    background: linear-gradient(135deg, #7c4dff, #ff4fa3);
+    padding: 11px 16px;
+    border-radius: 14px;
+    justify-content: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .mf-phone:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(124, 77, 255, 0.35);
+  }
+  .mf-author-note {
+    font-size: 0.85rem;
+    color: #94a3b8;
+    margin: 0;
+    text-align: center;
+  }
+  .mf-bottom {
+    padding-top: 22px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-size: 0.88rem;
+    color: #94a3b8;
+  }
+
+  /* Responsive: barcha elementlarni markazga olish */
+  @media (max-width: 820px) {
+    .mf-grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+      text-align: center;
+    }
+    .mf-brand {
+      justify-content: center;
+    }
+    .mf-desc {
+      margin-inline: auto;
+    }
+    .mf-links {
+      align-items: center;
+    }
+    .mf-links a {
+      justify-content: center;
+    }
+    .mf-links a:hover {
+      transform: none;
+    }
+    .mf-contact-card {
+      max-width: 360px;
+      margin-inline: auto;
+      width: 100%;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div id="soon"></div>
+
+<header class="nav"><div class="wrap nav__in">
+  <a class="brand" href="./index.html">🔑 Bilim kaliti</a>
+  <button class="tg">☰</button>
+  <nav class="links"><a class="on" href="./index.html">Bosh sahifa</a><a href="./hero/kitob.html">Kitob haqida</a><a href="./hero/oyinlar.html">Topshiriqlarni boshlash</a><a href="./hero/aloqa.html">Aloqa</a></nav>
+</div></header>
+
+<section class="hero wrap" id="top"><div class="hg">
+  <div class="rv">
+    <span class="pill">2-sinf o'quvchilari uchun</span>
+    <h1>Matematika <span class="c1">bilim kaliti</span> <span class="c2">mantiqiy fikrlash</span> topshiriqlari!</h1>
+    <p class="lead">«Matematika – bilim kaliti» — boshlang‘ich sinf o‘quvchilarining matematik tafakkurini rivojlantirish, mantiqiy fikrlash qobiliyatini shakllantirish va mustahkamlashga xizmat qiladi. 80 ta topshiriq, uch bob, 6 ta shartli belgi.</p>
+    <div class="cta"><a class="btn hot" href="./hero/oyinlar.html">🎯 Topshiriqlarni boshlash</a><a class="btn" href="./hero/kitob.html">📖 Kitob haqida</a></div>
+  </div>
+  <div class="rv"><img class="cover" alt="«Matematika – bilim kaliti» kitobi muqovasi" src="./images/kitob_muqovasi_tiniq.png"></div>
+</div></section>
+<section class="wrap"><div class="stats">
+  <div class="st rv">🎯<b data-c="80">0</b><span>ta topshiriq</span></div>
+  <div class="st rv">📚<b data-c="3">0</b><span>ta bob</span></div>
+  <div class="st rv">🔖<b data-c="6">0</b><span>ta shartli belgi</span></div>
+  <div class="st rv">📱<b data-c="8">0</b><span>ta QR-kod</span></div>
+  <div class="st rv">🎓<b data-c="2">0</b><span>-sinf o‘quvchilari uchun</span></div>
+</div></section>
+
+<!-- SHARTLI BELGILAR -->
+<section class="mt-sec"><div class="mt-wrap">
+  <span class="kick rv">Kitobda qanday belgilar bor?</span>
+  <h2 class="rv">6 ta shartli belgi</h2>
+  <div class="mt-grid">
+    <div class="mt-card"><img class="mt-img" src="./images/1_yozma_bajaring.png" alt="Yozma bajaring!" loading="lazy"><h3>Yozma bajaring!</h3><p>Yechimni daftarga yozib bajariladigan topshiriqlar</p></div>
+    <div class="mt-card"><img class="mt-img" src="./images/2_boyang.png" alt="Chizing va bo‘yang!" loading="lazy"><h3>Chizing va bo‘yang!</h3><p>Chizish, bo‘yash va o‘lchash orqali bajariladigan topshiriqlar</p></div>
+    <div class="mt-card"><img class="mt-img" src="./images/3_mantiqiy_topshiriqlar.png" alt="Mantiqiy topshiriqlar" loading="lazy"><h3>Mantiqiy topshiriqlar</h3><p>Mantiqiy masalalar, qiziqarli misollar va taqqoslashga oid mashqlar</p></div>
+    <div class="mt-card"><img class="mt-img" src="./images/4_grafik_topshiriqlar.png" alt="Grafik topshiriqlar" loading="lazy"><h3>Grafik topshiriqlar</h3><p>Diagramma, jadval va chizmalar bilan ishlash</p></div>
+    <div class="mt-card"><img class="mt-img" src="./images/5_timss_topshiriqlari.png" alt="TIMSS topshiriqlari" loading="lazy"><h3>TIMSS topshiriqlari</h3><p>Xalqaro baholash dasturi uslubidagi topshiriqlar</p></div>
+    <div class="mt-card"><img class="mt-img" src="./images/6_qr_code.png" alt="QR code" loading="lazy"><h3>QR code</h3><p>Skanerlab video va qo‘shimcha ma’lumotga ega bo‘ling</p></div>
+  </div>
+</div></section>
+
+<!-- MAQSAD -->
+<section class="sec crit"><div class="wrap ct">
+  <h2 class="rv">Kitob nimaga xizmat qiladi?</h2>
+  <p class="lead rv" style="margin-inline:auto">Topshiriqlar bolalarning yosh xususiyatlari, bilim darajasi va qiziqishlarini inobatga olgan holda tuzilgan.</p>
+  <div class="badges">
+    <div class="bd rv"><b>Mantiq</b><span>Mustaqil fikrlashni rivojlantirish</span></div>
+    <div class="bd rv"><b>Tahlil</b><span>Xulosa chiqarish ko‘nikmasi</span></div>
+    <div class="bd rv"><b>Diqqat</b><span>Diqqat va xotirani rivojlantirish</span></div>
+    <div class="bd rv"><b>TIMSS</b><span>Xalqaro uslubdagi topshiriqlar</span></div>
+  </div>
+</div></section>
+
+<!-- KIM UCHUN? -->
+<section class="who"><div class="wrap ct">
+  <span class="who__pill rv">Kim uchun?</span>
+  <h2 class="rv">Hamma uchun foydali!</h2>
+  <div class="who__cards">
+    <div class="who__card rv"><div class="who__ic" style="background:linear-gradient(135deg,#ff4fa3,#c04dff)">👪</div><h3>Ota-onalar</h3><p>Bolalar bilan uy sharoitida shug‘ullanish uchun qulay imkoniyat.</p></div>
+    <div class="who__card rv"><div class="who__ic" style="background:linear-gradient(135deg,#4fc3f7,#7c4dff)">👩‍🏫</div><h3>Boshlang‘ich sinf o‘qituvchilari</h3><p>Dars jarayonini yanada qiziqarli va samarali tashkil etishda.</p></div>
+    <div class="who__card rv"><div class="who__ic" style="background:linear-gradient(135deg,#66e0a0,#2fb6a0)">🧒</div><h3>2-sinf o‘quvchilari</h3><p>Bilim olishga qiziqishni oshirish va mustaqil fikrlashni shakllantirish.</p></div>
+  </div>
+</div></section>
+
+<!-- MUALLIF -->
+<section class="au-sec"><div class="au-wrap">
+  <span class="kick">Muallif haqida</span>
+  <h2>Kitob muallifi</h2>
+  <div class="au-grid">
+    <div class="au-card">
+      <div class="au-photo"><img src="./images/photo_2026-12-10_22-03-24.jpg" alt="G‘iyosova Dilovar Oripovna" onerror="this.remove()"><span>👩‍🏫</span></div>
+      <h3>G‘iyosova Dilovar Oripovna</h3>
+      <p>«Matematika – bilim kaliti» kitobi muallifi</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- ZAMONAVIY FOOTER -->
+<footer class="modern-foot">
+  <div class="wrap mf-grid">
+    <div>
+      <a class="mf-brand" href="./index.html">🔑 Bilim kaliti</a>
+      <p class="mf-desc">2-sinf o‘quvchilarining mantiqiy fikrlash va matematik tafakkurini rivojlantirishga mo‘ljallangan interaktiv o‘quv qo‘llanma.</p>
+      <span class="mf-badge">🎓 80 ta topshiriq • 3 ta bob</span>
+    </div>
+
+    <div>
+      <h4 class="mf-title">Sahifalar</h4>
+      <ul class="mf-links">
+        <li><a href="./index.html">🏠 Bosh sahifa</a></li>
+        <li><a href="./hero/kitob.html">📖 Kitob haqida</a></li>
+        <li><a href="./hero/oyinlar.html">🎯 Topshiriqlarni boshlash</a></li>
+        <li><a href="./hero/aloqa.html">✉️ Aloqa</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4 class="mf-title">Bog‘lanish</h4>
+      <div class="mf-contact-card">
+        <a class="mf-phone" href="tel:+998906112140">📞 +998 (90) 611-21-40</a>
+        <p class="mf-author-note">Muallif: G‘iyosova Dilovar Oripovna</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap mf-bottom">
+    <span>© 2026 «Matematika – bilim kaliti». Barcha huquqlar himoyalangan.</span>
+  </div>
+</footer>
+
+<script src="./js/script.js"></script>
+</body>
+</html>

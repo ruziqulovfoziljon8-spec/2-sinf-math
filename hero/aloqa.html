@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aloqa — Matematika: bilim kaliti</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📞</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>
+  /* Zamonaviy Footer stillari */
+  .modern-foot {
+    background: linear-gradient(135deg, #16182c 0%, #232746 100%);
+    color: #e2e8f0;
+    border-radius: 36px 36px 0 0;
+    padding: 56px 0 28px;
+    margin-top: 72px;
+    font-family: 'Lexend', sans-serif;
+    position: relative;
+    overflow: hidden;
+  }
+  .modern-foot::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #ff4fa3, #7c4dff, #4fc3f7, #66e0a0);
+  }
+  .mf-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1.2fr;
+    gap: 40px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .mf-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: #fff;
+    text-decoration: none;
+    margin-bottom: 14px;
+  }
+  .mf-desc {
+    color: #94a3b8;
+    font-size: 0.95rem;
+    line-height: 1.65;
+    max-width: 340px;
+    margin: 0 0 18px;
+  }
+  .mf-badge {
+    display: inline-block;
+    background: rgba(124, 77, 255, 0.2);
+    border: 1px solid rgba(124, 77, 255, 0.45);
+    color: #c4b5fd;
+    padding: 6px 14px;
+    border-radius: 99px;
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+  .mf-title {
+    color: #fff;
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin: 0 0 16px;
+  }
+  .mf-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+  .mf-links a {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: all 0.25s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .mf-links a:hover {
+    color: #4fc3f7;
+    transform: translateX(5px);
+  }
+  .mf-contact-card {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .mf-phone {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #fff;
+    font-weight: 600;
+    font-size: 1rem;
+    text-decoration: none;
+    background: linear-gradient(135deg, #7c4dff, #ff4fa3);
+    padding: 11px 16px;
+    border-radius: 14px;
+    justify-content: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .mf-phone:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(124, 77, 255, 0.35);
+  }
+  .mf-author-note {
+    font-size: 0.85rem;
+    color: #94a3b8;
+    margin: 0;
+    text-align: center;
+  }
+  .mf-bottom {
+    padding-top: 22px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-size: 0.88rem;
+    color: #94a3b8;
+  }
+
+  /* Responsive: barcha elementlarni markazga olish */
+  @media (max-width: 820px) {
+    .mf-grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+      text-align: center;
+    }
+    .mf-brand {
+      justify-content: center;
+    }
+    .mf-desc {
+      margin-inline: auto;
+    }
+    .mf-links {
+      align-items: center;
+    }
+    .mf-links a {
+      justify-content: center;
+    }
+    .mf-links a:hover {
+      transform: none;
+    }
+    .mf-contact-card {
+      max-width: 360px;
+      margin-inline: auto;
+      width: 100%;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div id="soon"></div>
+
+<header class="nav"><div class="wrap nav__in">
+  <a class="brand" href="../index.html">🔑 Bilim kaliti</a>
+  <button class="tg">☰</button>
+  <nav class="links"><a href="../index.html">Bosh sahifa</a><a href="./kitob.html">Kitob haqida</a><a href="./oyinlar.html">Topshiriqlarni boshlash</a><a class="on" href="./aloqa.html">Aloqa</a></nav>
+</div></header>
+
+<section class="sec" id="aloqa"><div class="wrap">
+  <div class="ct"><span class="kick">Aloqa</span><h2>Biz bilan bog‘laning 📩</h2><p class="lead" style="margin-inline:auto">Buyurtma, savol yoki hamkorlik uchun shaklni to‘ldiring.</p></div>
+  <div class="grid g2" style="align-items:start">
+    <div class="card">
+      <div class="ok" id="ok">✅ Rahmat! Murojaatingiz qabul qilindi.</div>
+      <div class="f" id="fn"><label>Ism familiya *</label><input id="name" placeholder="Ismingiz"><span class="er">Ismingizni kiriting.</span></div>
+      <div class="f" id="fp"><label>Telefon raqami *</label><input id="phone" type="tel" placeholder="+998 90 123 45 67"><span class="er">Kamida 7 ta raqam kiriting.</span></div>
+      <div class="f" id="fr"><label>Siz kimsiz? *</label><select id="role"><option value="">— Tanlang —</option><option>Ota-ona</option><option>O'qituvchi</option><option>Maktab / bog'cha</option><option>Boshqa</option></select><span class="er">Variantni tanlang.</span></div>
+      <div class="f"><label>Xabaringiz</label><textarea id="msg" rows="4" placeholder="Savol yoki buyurtmangiz..."></textarea></div>
+      <button class="btn hot" id="send" style="width:100%">📨 Yuborish</button>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:18px"><div class="ic">📞</div><h3>Telefon</h3><p><a href="tel:+998906112140">+998 (90) 611-21-40</a></p></div>
+      <div class="card" style="margin-bottom:18px"><div class="ic">✉️</div><h3>Email</h3><p><a href="mailto:giyasovadilovar@gmail.com">giyasovadilovar@gmail.com</a></p></div>
+      <div class="card"><div class="ic">💬</div><h3>Ijtimoiy tarmoqlar</h3><p>Telegram · Instagram · Facebook</p></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ZAMONAVIY FOOTER -->
+<footer class="modern-foot">
+  <div class="wrap mf-grid">
+    <div>
+      <a class="mf-brand" href="../index.html">🔑 Bilim kaliti</a>
+      <p class="mf-desc">2-sinf o‘quvchilarining mantiqiy fikrlash va matematik tafakkurini rivojlantirishga mo‘ljallangan interaktiv o‘quv qo‘llanma.</p>
+      <span class="mf-badge">🎓 80 ta topshiriq • 3 ta bob</span>
+    </div>
+
+    <div>
+      <h4 class="mf-title">Sahifalar</h4>
+      <ul class="mf-links">
+        <li><a href="../index.html">🏠 Bosh sahifa</a></li>
+        <li><a href="./kitob.html">📖 Kitob haqida</a></li>
+        <li><a href="./oyinlar.html">🎯 Topshiriqlarni boshlash</a></li>
+        <li><a href="./aloqa.html">✉️ Aloqa</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4 class="mf-title">Bog‘lanish</h4>
+      <div class="mf-contact-card">
+        <a class="mf-phone" href="tel:+998906112140">📞 +998 (90) 611-21-40</a>
+        <p class="mf-author-note">Muallif: G‘iyosova Dilovar Oripovna</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap mf-bottom">
+    <span>© 2026 «Matematika – bilim kaliti». Barcha huquqlar himoyalangan.</span>
+  </div>
+</footer>
+
+<script src="../js/script.js"></script>
+</body>
+</html>
