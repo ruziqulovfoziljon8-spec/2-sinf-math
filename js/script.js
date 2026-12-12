@@ -18,32 +18,113 @@
 })();
 
 /* =====================================================================
-   2) MOBIL MENYU (hamburger): boshqa kodlarga bog'liq emas
+   2) MOBIL MENYU: o'ng tomondan chiqadigan panel (drawer)
    ===================================================================== */
 (() => {
   const tg = document.querySelector(".tg");
   const links = document.querySelector(".links");
   if (!tg || !links) return;
 
+  const ICONS = { index: "🏠", kitob: "📖", oyinlar: "🎯", aloqa: "📞" };
+  const brand = document.querySelector(".brand");
+
+  const items = [...links.querySelectorAll("a")]
+    .map((a, i) => {
+      const href = a.getAttribute("href");
+      const key = (href.match(/([a-z]+)\.html/) || [])[1] || "index";
+      return `<a class="dr__a${
+        a.classList.contains("on") ? " on" : ""
+      }" style="--i:${i}" href="${href}">
+        <i>${ICONS[key] || "•"}</i><span>${a.textContent}</span><em>→</em></a>`;
+    })
+    .join("");
+
+  const ov = document.createElement("div");
+  ov.className = "dr-ov";
+
+  const dr = document.createElement("aside");
+  dr.className = "dr";
+  dr.setAttribute("role", "dialog");
+  dr.setAttribute("aria-label", "Menyu");
+  dr.innerHTML = `
+    <div class="dr__top">
+      <span class="dr__brand">${brand ? brand.textContent.trim() : ""}</span>
+      <button class="dr__x" type="button" aria-label="Yopish">✕</button>
+    </div>
+    <nav class="dr__list">${items}</nav>
+    <div class="dr__foot">🎓 2-sinf • Matematika</div>`;
+
+  /* panel stillari shu yerning o'zida: style.css eski/keshda bo'lsa ham ishlaydi */
+  const st = document.createElement("style");
+  st.textContent = `
+  .dr,.dr-ov{display:none}
+  @media(max-width:820px){
+    .links{display:none!important}
+    .tg{display:grid!important;place-items:center}
+    .dr,.dr-ov{display:flex}
+  }
+  .dr-ov{position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147483000;background:rgba(5,4,15,.6);
+    -webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);
+    opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+  .dr-ov.open{opacity:1;visibility:visible}
+  .dr{position:fixed;z-index:2147483001;top:10px;bottom:10px;right:0;width:min(86vw,300px);
+    flex-direction:column;padding:22px 18px 18px;box-sizing:border-box;overflow:hidden;
+    color:#f5f3ff;font-family:var(--body,Manrope,system-ui,sans-serif);
+    background:
+      radial-gradient(70% 40% at 100% 0%,#8b5cf63d,transparent 70%),
+      radial-gradient(60% 35% at 0% 100%,#ff4d9d2e,transparent 70%),
+      linear-gradient(180deg,#14102e,#0a0820);
+    border:1px solid #ffffff24;border-right:0;border-radius:28px 0 0 28px;
+    box-shadow:-24px 0 70px #000c,0 0 50px #8b5cf62e;
+    transform:translateX(105%);visibility:hidden;
+    transition:transform .45s cubic-bezier(.22,1,.36,1),visibility 0s .45s}
+  .dr::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;
+    background:linear-gradient(90deg,#8b5cf6,#ff4d9d,#22d3ee)}
+  .dr.open{transform:none;visibility:visible;transition-delay:0s}
+  .dr__top{display:flex;align-items:center;justify-content:space-between;padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid #ffffff1c}
+  .dr__brand{font-family:var(--head,Unbounded,system-ui,sans-serif);font-weight:800;font-size:1.02rem;color:#fff}
+  .dr__x{width:40px;height:40px;border-radius:13px;border:1px solid #ffffff33;cursor:pointer;
+    background:linear-gradient(135deg,#8b5cf6,#ff4d9d);color:#fff;font-size:1.2rem;line-height:1;
+    display:grid;place-items:center;box-shadow:0 8px 20px #8b5cf655;transition:transform .4s cubic-bezier(.22,1,.36,1)}
+  .dr__x:hover{transform:rotate(90deg)}
+  .dr__list{display:flex;flex-direction:column;gap:10px;overflow-y:auto}
+  .dr__a{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;
+    background:#ffffff0f;border:1px solid #ffffff1f;color:#e9e6ff;
+    font-weight:800;font-size:.95rem;text-decoration:none;
+    opacity:0;transform:translateX(30px)}
+  .dr__a i{font-style:normal;font-size:1.15rem;width:26px;text-align:center}
+  .dr__a span{flex:1}
+  .dr__a em{font-style:normal;color:#8f8bb8}
+  .dr__a:hover{background:#ffffff1c;border-color:#8b5cf6}
+  .dr__a.on{background:linear-gradient(90deg,#8b5cf6,#ff4d9d);border-color:transparent;color:#fff;box-shadow:0 10px 26px #8b5cf666}
+  .dr__a.on em{color:#fff}
+  .dr.open .dr__a{opacity:1;transform:none;
+    transition:opacity .45s ease,transform .45s cubic-bezier(.22,1,.36,1),background .25s,border-color .25s;
+    transition-delay:calc(.12s + var(--i)*.07s),calc(.12s + var(--i)*.07s),0s,0s}
+  .dr__foot{margin-top:auto;padding:14px 16px;border-radius:16px;text-align:center;
+    background:#ffc5421f;border:1px solid #ffc54255;color:#ffc542;font-weight:800;font-size:.85rem}
+  body.dr-lock{overflow:hidden}`;
+  document.head.appendChild(st);
+
+  document.body.append(ov, dr);
+
   tg.setAttribute("type", "button");
   tg.setAttribute("aria-label", "Menyu");
   tg.setAttribute("aria-expanded", "false");
 
   const setOpen = (open) => {
-    links.classList.toggle("open", open);
+    ov.classList.toggle("open", open);
+    dr.classList.toggle("open", open);
+    document.body.classList.toggle("dr-lock", open);
     tg.setAttribute("aria-expanded", String(open));
-    tg.textContent = open ? "✕" : "☰";
+    if (open) dr.querySelector(".dr__x").focus({ preventScroll: true });
   };
 
-  tg.addEventListener("click", (e) => {
-    e.stopPropagation();
-    setOpen(!links.classList.contains("open"));
-  });
-  links.addEventListener("click", (e) => {
-    if (e.target.closest("a")) setOpen(false);
-  });
-  document.addEventListener("click", (e) => {
-    if (!e.target.closest(".nav")) setOpen(false);
+  tg.addEventListener("click", () => setOpen(!dr.classList.contains("open")));
+  ov.addEventListener("click", () => setOpen(false));
+  dr.querySelector(".dr__x").addEventListener("click", () => setOpen(false));
+  dr.addEventListener("click", (e) => {
+    if (e.target.closest(".dr__a")) setOpen(false);
   });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") setOpen(false);
@@ -51,96 +132,24 @@
   window.addEventListener("resize", () => {
     if (innerWidth > 820) setOpen(false);
   });
-})();
 
-/* =====================================================================
-   3) SINFLAR PANELI: faol sinf + animatsiya + o'tish (BITTA ishlovchi)
-   ===================================================================== */
-(() => {
-  const side = document.querySelector(".side");
-  if (!side) return;
-
-  const colors = {
-    1: ["#ff4fa3", "#c04dff"],
-    2: ["#4fc3f7", "#7c4dff"],
-    3: ["#66e0a0", "#2fb6a0"],
-    4: ["#ffd54f", "#ff9a5a"],
-  };
-
-  document.body.classList.add("enter");
-
-  // joriy sinf: manzil "sinf2.html" yoki "sinf2" (Vercel .html siz) bo'lishi mumkin
-  const m = /sinf(\d)(?:\.html)?\/?$/.exec(location.pathname);
-  const current = m ? m[1] : null;
-
-  side.querySelectorAll(".g").forEach((a) => {
-    const s = a.dataset.s;
-    if (colors[s]) {
-      a.style.setProperty("--c1", colors[s][0]);
-      a.style.setProperty("--c2", colors[s][1]);
-    }
-    // HTML dagi qo'lda yozilgan "on" tozalanadi: faqat joriy sinf yonadi
-    a.classList.toggle("on", s === current);
-  });
-
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  side.addEventListener("click", (e) => {
-    const a = e.target.closest(".g");
-    if (!a) return;
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return; // yangi oynada ochish
-    e.preventDefault();
-    if (a.classList.contains("on")) return;
-
-    const s = a.dataset.s;
-    const [c1, c2] = colors[s] || colors[1];
-    const href = a.href;
-
-    if (reduce) {
-      location.href = href;
-      return;
-    }
-
-    // ripple
-    const r = a.getBoundingClientRect();
-    const d = Math.max(r.width, r.height);
-    const rip = document.createElement("span");
-    rip.className = "g-ripple";
-    rip.style.cssText = `width:${d}px;height:${d}px;left:${
-      e.clientX - r.left - d / 2
-    }px;top:${e.clientY - r.top - d / 2}px`;
-    a.appendChild(rip);
-    setTimeout(() => rip.remove(), 700);
-
-    // ikonka pop
-    a.classList.remove("pop");
-    void a.offsetWidth;
-    a.classList.add("pop");
-
-    // rangli parda
-    const wipe = document.createElement("div");
-    wipe.className = "page-wipe";
-    wipe.style.setProperty("--c1", c1);
-    wipe.style.setProperty("--c2", c2);
-    wipe.style.setProperty("--x", r.left + r.width / 2 + "px");
-    wipe.style.setProperty("--y", r.top + r.height / 2 + "px");
-    wipe.innerHTML = `<span>${s}-sinf</span>`;
-    document.body.appendChild(wipe);
-    requestAnimationFrame(() => wipe.classList.add("go"));
-
-    setTimeout(() => {
-      location.href = href;
-    }, 650);
-  });
-
-  // "Orqaga" tugmasi bilan qaytganda pardani olib tashlash
-  window.addEventListener("pageshow", () =>
-    document.querySelectorAll(".page-wipe").forEach((w) => w.remove())
+  // o'ngga surib yopish
+  let x0 = null;
+  dr.addEventListener(
+    "touchstart",
+    (e) => {
+      x0 = e.touches[0].clientX;
+    },
+    { passive: true }
   );
+  dr.addEventListener("touchend", (e) => {
+    if (x0 !== null && e.changedTouches[0].clientX - x0 > 60) setOpen(false);
+    x0 = null;
+  });
 })();
 
 /* =====================================================================
-   4) KO'RINISH ANIMATSIYASI (.rv) VA HISOBLAGICHLAR (data-c)
+   3) KO'RINISH ANIMATSIYASI (.rv) VA HISOBLAGICHLAR (data-c)
    ===================================================================== */
 (() => {
   const io = new IntersectionObserver(
@@ -179,141 +188,7 @@
 })();
 
 /* =====================================================================
-   5) TOPSHIRIQLAR (#tasks bo'lgan sahifalarda)
-   ===================================================================== */
-const T = [
-  {
-    c: 1,
-    n: 1,
-    i: "🔍",
-    t: "Mantiqiy sinov",
-    q: "Bir sonni 3 ga ko‘paytirib, 15 ayirildi. Natija 27. Noma’lum sonni toping. Uni 5 ga ko‘paytirib 10 qo‘shilsa, nechchi chiqadi?",
-    a: "3x − 15 = 27 → x = 14. Keyin 14·5 + 10 = 80.",
-  },
-  {
-    c: 1,
-    n: 9,
-    i: "🔍",
-    t: "Qalamlar taqsimoti",
-    q: "Qutilarda 36, 48 va 60 ta qalam bor. Eng ko‘pi bilan nechta o‘quvchiga teng bo‘lib berish mumkin?",
-    a: "EKUB(36, 48, 60) = 12 o‘quvchi; har biri 3, 4 va 5 tadan oladi. 12 ta qo‘shilsa ham 12 o‘quvchi qoladi.",
-  },
-  {
-    c: 1,
-    n: 16,
-    i: "🔍",
-    t: "Tarozilar",
-    q: "1 kg + 2 kg = ananas. Ananas + 2 kg = tosh, tosh + 1 kg = tarvuz. Tarvuz necha kg?",
-    a: "Ananas 3 kg, tosh 5 kg, tarvuz 6 kg.",
-  },
-  {
-    c: 1,
-    n: 22,
-    i: "👩‍🏫",
-    t: "4 litr suv",
-    q: "3 va 5 litrlik idishlar bilan 4 litr suvni qanday o‘lchaysiz?",
-    a: "5 L ni to‘ldirib 3 L ga quying (5 L da 2 L qoladi). 3 L ni bo‘shating, 2 L ni unga quying. 5 L ni to‘ldirib 3 L ni to‘ldiring (1 L ketadi) → 5 L da 4 L qoladi.",
-  },
-  {
-    c: 1,
-    n: 24,
-    i: "🔬",
-    t: "Ot savdosi",
-    q: "Erkak ot 50 so‘mga oldi, 70 ga sotdi, 70 ga qayta oldi, 90 ga sotdi. Foyda yoki zarar?",
-    a: "Sarf 120, daromad 160 → foyda 40 so‘m.",
-  },
-  {
-    c: 1,
-    n: 29,
-    i: "💡",
-    t: "Eng kichik son",
-    q: "8, 4, 9, 1, 5, 3 raqamlaridan eng kichik uch xonali son tuzing (har raqam bir marta).",
-    a: "134.",
-  },
-  {
-    c: 2,
-    n: 56,
-    i: "🔍",
-    t: "Uchta idish",
-    q: "1-idishda 18 l, 2-idishda 6 l ko‘p, 3-idishda ularning yarmicha suv bor. Jami necha litr?",
-    a: "2-idish 24 l, 3-idish (18+24):2 = 21 l. Jami 63 l.",
-  },
-  {
-    c: 2,
-    n: 60,
-    i: "🏠",
-    t: "Velosipedchilar",
-    q: "Qarama-qarshi chiqqan velosipedchilar 12 va 15 km/soat tezlikda, orasi 54 km. Necha soatda uchrashadi?",
-    a: "54 : 27 = 2 soat. Birinchisi 24 km, ikkinchisi 30 km yuradi.",
-  },
-  {
-    c: 2,
-    n: 71,
-    i: "📝",
-    t: "Tenglamalar",
-    q: "2x + 37 = 89 va 3x − 14 = 67 ni yeching.",
-    a: "x = 26 va x = 27.",
-  },
-  {
-    c: 2,
-    n: 79,
-    i: "👥",
-    t: "48 ta masala",
-    q: "3 o‘quvchi 48 ta masala yechdi. 1-si 2-sidan 6 ta ko‘p, 3-si ularning o‘rtachasicha yechdi. Har biri nechta?",
-    a: "x, x+6, x+3: 3x+9 = 48 → x = 13. Javob: 19, 13, 16.",
-  },
-  {
-    c: 2,
-    n: 83,
-    i: "📝",
-    t: "Mevali bog‘",
-    q: "Olma x, nok x+6, uzum 2x+4, shaftoli x+9; jami 76. x ni toping.",
-    a: "5x + 19 = 76 → x = 11. Olma 11, nok 17, uzum 26, shaftoli 20.",
-  },
-  {
-    c: 2,
-    n: 50,
-    i: "📱",
-    t: "Kutubxona kitoblari",
-    q: "3 kunda 864 ta kitob keltirildi. 1-kun 2-kundan 96 ta kam, 3-kun esa 1- va 2-kun yig‘indisining yarmidan 48 ta ko‘p. 3-kuni nechta?",
-    a: "1- va 2-kun yig‘indisi S: S + S/2 + 48 = 864 → S = 544. 3-kun = 272 + 48 = 320 ta.",
-  },
-];
-
-const box = document.getElementById("tasks");
-function draw(f) {
-  if (!box) return;
-  box.innerHTML = T.filter((x) => f == "all" || x.c == f)
-    .map(
-      (x) =>
-        `<div class="card task"><div class="th"><span>${x.i}</span>${x.t}<span class="no">${x.n}-topshiriq</span></div><p>${x.q}</p><button class="btn">👀 Javobni ko‘rish</button><div class="ans"><b>Javob:</b> ${x.a}</div></div>`
-    )
-    .join("");
-  box.querySelectorAll(".btn").forEach(
-    (b) =>
-      (b.onclick = () => {
-        const a = b.nextElementSibling;
-        a.classList.toggle("show");
-        b.textContent = a.classList.contains("show")
-          ? "🙈 Yashirish"
-          : "👀 Javobni ko‘rish";
-      })
-  );
-}
-if (box) draw("all");
-document.querySelectorAll(".tab").forEach(
-  (t) =>
-    (t.onclick = () => {
-      document
-        .querySelectorAll(".tab")
-        .forEach((x) => x.classList.remove("on"));
-      t.classList.add("on");
-      draw(t.dataset.f);
-    })
-);
-
-/* =====================================================================
-   6) ALOQA SHAKLI (#send bo'lgan sahifada)
+   4) ALOQA SHAKLI (#send bo'lgan sahifada)
    ===================================================================== */
 const sb = document.getElementById("send");
 if (sb)
